@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HOTC –CP</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e0f2d;--surface:#23272a;--field:#2c2f33;--ink:#ffffff;--muted:#babcd9;--faint:#99aab5;--line:#50555f;--accent:#5865f2;--accent-hover:#3442d9;--accent-ink:#ffffff;--focus:#8891f2;--soft:rgba(88,101,242,.22);--kick:#00b0f4;--ok:#57f287;--warn-bg:#3a2f10;--warn-ink:#fda220;--err:#de2761;--r-btn:12px;--r-card:16px;--r-panel:24px;--head:Poppins,"ABC Ginto Nord Discord",ui-sans-serif,system-ui,sans-serif;--body:Inter,"ABC Ginto Discord",ui-sans-serif,system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,#1a1c5c 0,#0e0f2d 520px) no-repeat,var(--bg);color:var(--muted);font:400 16px/1.5 var(--body);letter-spacing:.013em}
+h1,h2,h3{font-family:var(--head);font-weight:800;text-transform:uppercase;letter-spacing:-.01em;color:var(--ink);margin:0;line-height:1.05}
+b,strong,label{color:var(--ink)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px 80px}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+header a{font:800 1.6rem var(--head);letter-spacing:-.01em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+header span{color:var(--muted);font-size:.9rem}
+.hero{padding:56px 0 40px}
+.hero h1{font-size:clamp(2.2rem,7vw,3.8rem);line-height:.92;max-width:760px}
+.hero p{color:var(--muted);max-width:420px;font-size:1.05rem;margin-top:20px}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 20px}
+.chip{font:500 .9rem var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:104px;padding:8px 16px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--soft);border-color:var(--focus)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid #2c2f33;border-radius:var(--r-card);padding:28px}
+.course{display:flex;flex-direction:column;gap:10px}
+.course small{color:var(--kick);font-weight:500;text-transform:uppercase;letter-spacing:.08em;font-size:.75rem}
+.course h3{font-size:1.25rem}
+.course p{margin:0;color:var(--muted);font-size:.93rem;flex:1}
+.meta{color:var(--faint);font-size:.85rem}
+.buy{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:12px}
+.buy b{font:800 1.5rem var(--head);letter-spacing:-.01em}
+.btn{display:inline-flex;justify-content:center;align-items:center;font:500 1rem var(--body);letter-spacing:.016em;color:var(--accent-ink);background:var(--accent);border:0;border-radius:var(--r-btn);padding:15px 24px;cursor:pointer;text-decoration:none;transition:background .15s}
+.btn:hover{background:var(--accent-hover)}
+.btn.full{width:100%;padding:19px 24px}
+.btn.alt{background:#fff;color:#23272a;border:1px solid #23272a;margin-top:10px}
+.btn.alt:hover{background:#f6f6f6}
+.back{display:flex;width:fit-content;align-items:center;gap:10px;font:500 1rem var(--body);letter-spacing:.016em;color:var(--ink);background:var(--soft);border:1px solid var(--focus);border-radius:104px;padding:10px 22px 10px 10px;cursor:pointer;margin:6px 0 22px;transition:background .15s}
+.back::before{content:"←";display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-size:1.05rem;transition:transform .15s,background .15s,color .15s}
+.back:hover{background:var(--accent)}
+.back:hover::before{transform:translateX(-3px);background:#fff;color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start}
+@media(max-width:780px){.grid{grid-template-columns:1fr}}
+.grid .card+.card{margin-top:18px}
+h2{font-size:1.2rem;margin-bottom:16px}
+.item{display:flex;justify-content:space-between;gap:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.item p{margin:2px 0 0;color:var(--muted);font-size:.92rem}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding-top:14px;font-weight:500;color:var(--ink)}
+.total b{font:800 1.9rem var(--head);letter-spacing:-.01em}
+label{display:block;font-weight:500;font-size:.92rem;margin:0 0 6px}
+.field{margin-bottom:14px}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:var(--r-btn);padding:12px 14px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}
+@media(max-width:520px){.tabs{grid-template-columns:repeat(2,1fr)}}
+.tab{font:500 .95rem var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:var(--r-btn);padding:14px 8px;cursor:pointer}
+.tab:hover{border-color:var(--focus)}
+.tab[aria-checked="true"]{background:var(--soft);border-color:var(--focus);box-shadow:inset 0 0 0 1px var(--focus)}
+.note{font-size:.9rem;color:var(--muted);margin:12px 0 0}
+.warn{background:var(--warn-bg);color:var(--warn-ink);border-radius:var(--r-btn);padding:11px 13px;font-size:.9rem;margin-bottom:14px}
+.addr{display:flex;gap:8px;margin-bottom:14px}
+.addr code{flex:1;min-width:0;word-break:break-all;background:var(--field);border:1px solid var(--line);border-radius:var(--r-btn);padding:10px 12px;font:500 .85rem ui-monospace,Menlo,monospace;color:var(--ink)}
+.copy{font:500 .9rem var(--body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:var(--r-btn);padding:0 14px;cursor:pointer}
+.err{color:var(--err);font-size:.88rem;min-height:1.2em;margin:0 0 8px}
+[hidden]{display:none!important}
+.vid{position:relative}
+.vid.foto{position:relative}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(14,15,45,.78);color:#fff;font-size:1.3rem;cursor:pointer;z-index:2}
+.arr:hover{background:var(--accent)}.arr.l{left:10px}.arr.r{right:10px}
+.dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:6px;pointer-events:none;z-index:2}
+.dots button{pointer-events:auto;width:9px;height:9px;border-radius:99px;border:0;padding:0;background:rgba(255,255,255,.5);cursor:pointer;transition:width .2s}
+.dots button[aria-current="true"]{background:#fff;width:22px}
+.vid.foto img{width:100%;height:100%;object-fit:contain;background:#000;display:block}
+.promo{position:relative;background:linear-gradient(135deg,#6a2bd9,#c0307c);border:0!important;color:#fff;padding:36px 80px 36px 36px;border-radius:var(--r-panel)}
+.promo small,.promo p,.promo .meta{color:#fff}
+.promo small{background:#fff;color:#6a2bd9;border-radius:104px;padding:3px 12px;align-self:flex-start;letter-spacing:.04em;font-weight:500}
+.promo h3{font-size:1.7rem}
+.promo .buy b{font-size:1.9rem}
+.promo .old{text-decoration:line-through;opacity:.85;font-size:.95rem;margin-right:8px;font-weight:400}
+.promo .save{display:inline-block;background:var(--ok);color:#0e0f2d;font-weight:500;font-size:.8rem;border-radius:8px;padding:2px 8px;margin-left:8px}
+.promo .btn{background:#fff;color:#23272a}
+.promo .btn:hover{background:#f6f6f6}
+.promo .btn:focus-visible{outline-color:#fff}
+.pin{position:absolute;top:14px;right:20px;font-size:2.4rem;line-height:1;transform:rotate(25deg)}
+.kick{color:var(--kick);font-weight:500;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem}
+.lead{color:var(--muted);max-width:560px}
+.vids{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+@media(max-width:640px){.vids{grid-template-columns:1fr}}
+.vid{aspect-ratio:16/9;background:var(--surface);border:1px dashed var(--line);border-radius:var(--r-card);overflow:hidden}
+.vid iframe,.vid video{width:100%;height:100%;border:0;background:#000}
+.ph{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;color:var(--muted)}
+.ph span{font-size:2rem;color:var(--ink)}.ph p{margin:4px 0;font-weight:500;color:var(--ink)}.ph small{font-size:.78rem}
+#course .buy{margin-top:0}
+h1#cth,h1#cn{font-size:clamp(2rem,6vw,3rem);line-height:.95;margin-bottom:10px}
+/* ===== Mobile ===== */
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+.wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+@media(max-width:640px){
+  .wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));padding-bottom:110px}
+  header{padding:16px 0}header a{font-size:1.4rem}header span{font-size:.8rem}
+  .hero{padding:24px 0 24px}
+  .hero h1{font-size:2.15rem;line-height:.95}
+  .hero p{font-size:1rem;margin-top:14px;max-width:none}
+  h1#cth,h1#cn{font-size:2rem}
+  .back{margin:0 0 18px;min-height:44px}
+  .cards{gap:12px}
+  .card{padding:20px}
+  .btn{min-height:48px}
+  /* pack cards em 2 colunas, compactos */
+  #cards{grid-template-columns:1fr 1fr}
+  #cards .course:not(.promo){padding:16px;gap:6px}
+  #cards .course:not(.promo) h3{font-size:1.05rem}
+  #cards .course:not(.promo) p{display:none}
+  #cards .course:not(.promo) .meta{font-size:.78rem}
+  #cards .course:not(.promo) .buy{flex-direction:column;align-items:stretch;gap:10px;margin-top:4px}
+  #cards .course:not(.promo) .buy b{font-size:1.3rem}
+  #cards .course:not(.promo) .btn{padding:12px 8px;font-size:.92rem;width:100%}
+  /* pacote completo */
+  .promo{padding:24px 20px;border-radius:20px}
+  .promo h3{font-size:1.35rem;padding-right:46px}
+  .pin{font-size:1.8rem;top:12px;right:14px}
+  .promo .buy{flex-direction:column;align-items:stretch;gap:14px}
+  .promo .buy .btn{width:100%}
+  .promo .buy b{font-size:1.7rem}
+  .promo .save{display:block;margin:8px 0 0;width:fit-content}
+  /* página do pack: vídeos verticais lado a lado + foto */
+  .vids{grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+  .vids .vid{aspect-ratio:9/16;border-radius:14px}
+  .vids .vid.foto{grid-column:1/-1;aspect-ratio:1/1}
+  .vid video{object-fit:cover}
+  .ph{padding:8px}.ph p{font-size:.85rem}.ph span{font-size:1.5rem}
+  .arr{width:44px;height:44px}
+  /* barra de compra fixa */
+  #course .buy.card{position:fixed;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;margin:0;padding:12px 14px;border:1px solid var(--focus);background:var(--surface);border-radius:18px}
+  #course .buy.card b{font-size:1.3rem}
+  #course .buy.card .meta{display:none}
+  /* checkout */
+  .grid{gap:12px}.grid .card+.card{margin-top:12px}
+  h2{font-size:1.05rem;margin-bottom:12px}
+  .total b{font-size:1.6rem}
+  .tab{min-height:48px}
+  input,select{font-size:16px;min-height:48px}
+}
+@media(max-width:360px){#cards{grid-template-columns:1fr}.hero h1{font-size:1.9rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a href="#" id="logo"></a><span>Secure payment</span></header>
+
+<main id="catalog"><section class="hero"><h1>Learn a new skill, at your own pace.</h1><p>Pick a category and start today. Instant access by email once your payment is confirmed.</p></section><div class="cards" id="catgrid"></div></main>
+<main id="catpage" hidden><button class="back" id="b1" type="button">Back to home</button><h1 id="cth"></h1><p class="meta" id="ctp"></p><div class="cards" id="cards"></div></main>
+<main id="course" hidden><button class="back" id="b2" type="button"></button><small class="kick" id="ck"></small><h1 id="cn"></h1><p class="lead" id="cd"></p><div class="vids"><div id="vids" style="display:contents"></div><div class="vid foto" id="foto"></div></div><div class="buy card"><div><b id="cp"></b><div class="meta" id="cm"></div></div><button class="btn" id="cb" type="button">Buy this pack</button></div></main>
+
+<main id="checkout" hidden>
+  <button class="back" id="back" type="button">Back</button>
+  <div class="grid">
+    <div>
+      <section class="card" aria-labelledby="h-res"><h2 id="h-res">Order summary</h2>
+        <div class="item"><div><strong id="pname"></strong><p id="pdesc"></p></div><span id="pprice"></span></div>
+        <div class="total"><span>Total</span><b id="ptotal"></b></div>
+      </section>
+    </div>
+    <section class="card" aria-labelledby="h-pag"><h2 id="h-pag">Payment method</h2>
+      <div class="tabs" role="radiogroup" aria-label="Payment method" id="tabs"></div>
+      <div id="panel" aria-live="polite"></div>
+    </section>
+  </div>
+</main>
+</div>
+
+<script>
+/* ====== EDIT HERE ====== */
+const CONFIG = {
+  loja: "THE BEST STORE FOR ADULT CONTENT, ENJO THE VERY BEST",
+  moeda: "USD",
+  telegram: "Lunniesshop",   // support username, without @
+  paypalUsuario: "SEU_USUARIO",
+  cartaoLink: "https://SEU-LINK-DE-PAGAMENTO-POR-CARTAO",
+  cripto: [
+    { moeda: "USDT", rede: "TRC-20 (Tron)", endereco: "COLE_AQUI_O_SEU_ENDERECO_USDT" },
+    { moeda: "Bitcoin", rede: "Bitcoin", endereco: "COLE_AQUI_O_SEU_ENDERECO_BTC" }
+  ],
+  giftCards: ["Binance Gift Card"]
+};
+/* Este site mostra apenas UMA categoria. Para criar o site de outra categoria, copie este ficheiro e mude CATEGORIA (ex.: "design"). */
+const CATEGORIA = "marketing";
+/* ====== BACK LINK (MANUAL) ======
+   Paste the full URL the "Back to home" button should open (e.g. "https://yourdomain.com"). */
+const LINK_VOLTAR = "https://COLE-AQUI-O-LINK-DE-VOLTAR";
+const CATS = [
+ {id:"marketing",nome:"CP",c:["Marketing Digital do Zero","Anúncios no Facebook e Instagram","Google Ads para Iniciantes","SEO na Prática","Email Marketing","Copywriting que Vende","Marketing de Conteúdo","Instagram para Negócios","TikTok para Marcas","Funis de Vendas","Marketing de Afiliados","Google Analytics","Branding Pessoal"]},
+ {id:"design",nome:"Design",c:["Design Gráfico com Canva","Photoshop Essencial","Illustrator para Iniciantes","Design de Logótipos","Figma e UI Design","UX Design Básico","Edição de Vídeo","Motion Graphics","Fotografia com Telemóvel","Tipografia e Cor","Design para Redes Sociais","Ilustração Digital","Design de Apresentações"]},
+ {id:"programacao",nome:"Programming",c:["HTML e CSS","JavaScript do Zero","Python para Iniciantes","React Essencial","Node.js e APIs","SQL e Bases de Dados","Git e GitHub","WordPress sem Código","Apps com Flutter","Lógica de Programação","TypeScript","Automação com Python","Segurança Web Básica"]},
+ {id:"negocios",nome:"Business",c:["Excel para Negócios","Finanças Pessoais","Empreendedorismo","Plano de Negócios","Gestão de Equipas","Vendas e Negociação","E-commerce do Zero","Gestão de Tempo","Contabilidade Básica","Investir para Iniciantes","Liderança","Atendimento ao Cliente","Dropshipping"]},
+ {id:"idiomas",nome:"Languages",c:["Inglês para o Trabalho","Inglês Conversação","Inglês para Viagens","Espanhol Básico","Francês Básico","Português Profissional","Inglês de Negócios","Preparação IELTS","Mandarim Básico","Alemão Básico","Pronúncia em Inglês","Inglês para Entrevistas","Emails em Inglês"]}
+];
+/* Extra packs per category (edit the lists below to grow or shrink the catalogue) */
+const EXTRA = [
+ ["Marketing no WhatsApp Business","YouTube para Negócios","Marketing Local","Automação de Marketing","Gestão de Redes Sociais","Marketing de Influência","Landing Pages que Convertem","Métricas e KPIs de Marketing","Pinterest para Negócios"],
+ ["Design de Embalagens","Design de Cartazes e Flyers","Identidade Visual de Marca","Fotografia de Produto","Design de Interiores Básico"],
+ ["Java para Iniciantes","C# Essencial","PHP e MySQL","Vue.js","Docker Essencial","Linux para Programadores","Estruturas de Dados"],
+ ["Marketing para Pequenos Negócios","Gestão Financeira de Empresas","Facturação e Impostos"],
+ ["Italiano Básico","Árabe Básico","Japonês Básico","Inglês para Call Center","Inglês Técnico para TI","Gramática Inglesa"]
+];
+EXTRA.forEach((e,i)=>{ CATS[i].c = CATS[i].c.concat(e); });
+/* Preview videos: 2 per pack (the first two slots of each pack). Paste YouTube, Vimeo or .mp4 links / file paths.
+   Empty "" = empty slot (a placeholder is shown). Example: "marketing-1": ["videos/marketing-1-a.mp4", "videos/marketing-1-b.mp4"] */
+const VIDEOS = {
+ "marketing-1": ["CP Pack video 1.mp4", "CP Pack video 2.mp4"],   // Pack 1 (Marketing Digital do Zero)
+ "marketing-2": ["CP Pack video 22.mp4", "CP Pack video 3.mp4"],   // Pack 2 (Anúncios no Facebook e Instagram)
+ "marketing-3": ["CP Pack video 5.mp4", "CP Pack video 6.mp4"],   // Pack 3 (Google Ads para Iniciantes)
+ "marketing-4": ["CP Pack video 7.mp4", "CP Pack video 8.mp4"],   // Pack 4 (SEO na Prática)
+ "marketing-5": ["CP Pack video 9.mp4", "CP Pack video 10.mp4"],   // Pack 5 (Email Marketing)
+ "marketing-6": ["CP Pack video 11.mp4", "CP Pack video 12.mp4"],   // Pack 6 (Copywriting que Vende)
+ "marketing-7": ["CP Pack video 13.mp4", "CP Pack video 14.mp4"],   // Pack 7 (Marketing de Conteúdo)
+ "marketing-8": ["CP Pack video 15.mp4", "CP Pack video 16.mp4"],   // Pack 8 (Instagram para Negócios)
+ "marketing-9": ["CP Pack video 17.mp4", "CP Pack video 18.mp4"],   // Pack 9 (TikTok para Marcas)
+ "marketing-10": ["CP Pack video 19.mp4", "CP Pack video 20.mp4"],   // Pack 10 (Funis de Vendas)
+ "marketing-11": ["CP Pack video 21.mp4", "CP Pack video 4.mp4"],   // Pack 11 (Marketing de Afiliados)
+ "marketing-12": ["CP Pack video 23.mp4", "CP Pack video 24.mp4"],   // Pack 12 (Google Analytics)
+ "marketing-13": ["CP Pack video 25.mp4", "CP Pack video 26.mp4"],   // Pack 13 (Branding Pessoal)
+ "marketing-14": ["CP Pack video 27.mp4", "CP Pack video 28.mp4"],   // Pack 14 (Marketing no WhatsApp Business)
+ "marketing-15": ["CP Pack video 29.mp4", "CP Pack video 30.mp4"],   // Pack 15 (YouTube para Negócios)
+ "marketing-16": ["CP Pack video 31.mp4", "CP Pack video 32.mp4"],   // Pack 16 (Marketing Local)
+ "marketing-17": ["CP Pack video 33.mp4", "CP Pack video 34.mp4"],   // Pack 17 (Automação de Marketing)
+ "marketing-18": ["CP Pack video 35.mp4", "CP Pack video 36.mp4"],   // Pack 18 (Gestão de Redes Sociais)
+ "marketing-19": ["CP Pack video 14.mp4", "CP Pack video 5.mp4"],   // Pack 19 (Marketing de Influência)
+ "marketing-20": ["CP Pack video 2.mp4", "CP Pack video 11.mp4"],   // Pack 20 (Landing Pages que Convertem)
+ "marketing-21": ["CP Pack video 28.mp4", "CP Pack video 23.mp4"],   // Pack 21 (Métricas e KPIs de Marketing)
+ "marketing-22": ["CP Pack video 13.mp4", "CP Pack video 5.mp4"],   // Pack 22 (Pinterest para Negócios)
+};
+/* Photo for each pack. 1 photo per pack; add more paths in the same list to make a slideshow.
+   Empty "" = empty slot. Example: "marketing-1": ["fotos/marketing-1.png"] */
+const FOTOS = {
+ "marketing-1": ["Foto-1.png"],   // Pack 1
+ "marketing-2": ["Foto-1.png"],   // Pack 2
+ "marketing-3": ["Foto-1.png"],   // Pack 3
+ "marketing-4": ["Foto-1.png"],   // Pack 4
+ "marketing-5": ["Foto-1.png"],   // Pack 5
+ "marketing-6": ["Foto-1.png"],   // Pack 6
+ "marketing-7": ["Foto-1.png"],   // Pack 7
+ "marketing-8": ["Foto-1.png"],   // Pack 8
+ "marketing-9": ["Foto-1.png"],   // Pack 9
+ "marketing-10": ["Foto-1.png"],   // Pack 10
+ "marketing-11": ["Foto-1.png"],   // Pack 11
+ "marketing-12": ["Foto-1.png"],   // Pack 12
+ "marketing-13": ["Foto-1.png"],   // Pack 13
+ "marketing-14": ["Foto-1.png"],   // Pack 14
+ "marketing-15": ["Foto-1.png"],   // Pack 15
+ "marketing-16": ["Foto-1.png"],   // Pack 16
+ "marketing-17": ["Foto-1.png"],   // Pack 17
+ "marketing-18": ["Foto-1.png"],   // Pack 18
+ "marketing-19": ["Foto-1.png"],   // Pack 19
+ "marketing-20": ["Foto-1.png"],   // Pack 20
+ "marketing-21": ["Foto-1.png"],   // Pack 21
+ "marketing-22": ["Foto-1.png"],   // Pack 22
+};
+const PRECO_CURSO = 35;   // price of each pack (USD)
+const DESCONTO_PACOTE = 0.70; // bundle discount over the sum of the packs (0.70 = 70%)
+const CURSOS = CATS.flatMap((k,ki)=>k.c.map((n,i)=>({id:k.id+"-"+(i+1),cat:k.id,catNome:k.nome,nome:"Pack "+(i+1),desc:"All content is digital. Secure checkout — immediate access after payment.",tam:102+(i*37+ki*53+i*i*7)%199,preco:PRECO_CURSO})));
+const PACOTES = CATS.map(k=>{ const l = CURSOS.filter(x=>x.cat===k.id); return {id:"pacote-"+k.id,cat:k.id,catNome:k.nome,pacote:true,n:l.length,nome:"Complete bundle – "+k.nome,desc:"All "+l.length+" packs in "+k.nome+" in a single order.",tam:l.reduce((a,x)=>a+x.tam,0),preco:+(l.length*PRECO_CURSO*(1-DESCONTO_PACOTE)).toFixed(2)}; });
+/* ======================== */
+
+const $ = id => document.getElementById(id);
+const money = v => new Intl.NumberFormat("en-US",{style:"currency",currency:CONFIG.moeda}).format(v);
+const isPh = s => /SEU|COLE_AQUI/.test(s);
+const METHODS = [["paypal","PayPal"],["cartao","Card"],["cripto","Crypto"],["gift","Gift card"]];
+let current = "paypal", cat = "Todos", C = null;
+
+document.title = CONFIG.loja;
+$("logo").textContent = CONFIG.loja;
+
+/* Catalogue */
+const byId = id => CURSOS.concat(PACOTES).find(x=>x.id===id);
+function renderHome(){
+  const g = $("catgrid");
+  CATS.forEach(k=>{
+    const d = document.createElement("article"); d.className = "card course";
+    d.innerHTML = '<h3></h3><p></p><div class="buy"><span class="meta"></span><button type="button" class="btn">View packs</button></div>';
+    d.querySelector("h3").textContent = k.nome;
+    d.querySelector("p").textContent = "Explore the " + k.nome.toLowerCase() + " packs and choose yours.";
+    d.querySelector(".meta").textContent = k.c.length + " packs";
+    d.querySelector("button").onclick = ()=>{ location.hash = "cat/" + k.id; };
+    g.appendChild(d);
+  });
+}
+function vidSetup(v){ v.controls = true; v.preload = "auto"; v.autoplay = true; v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.setAttribute("muted",""); v.setAttribute("playsinline",""); const go = ()=>{ const r = v.play(); if(r && r.catch) r.catch(()=>{}); }; v.addEventListener("loadeddata", go); go(); return v; }
+function vidEl(u,n){
+  const w = document.createElement("div"); w.className = "vid";
+  const empty = ()=>{ w.replaceChildren(); const d = document.createElement("div"); d.className = "ph"; d.innerHTML = "<span>▶</span><p>Preview video "+n+"</p>"; w.append(d); };
+  if(!u){ empty(); return w; }
+  const y = u.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/), v = u.match(/vimeo\.com\/(\d+)/); let e;
+  if(y||v){ e = document.createElement("iframe"); e.src = y ? "https://www.youtube-nocookie.com/embed/"+y[1]+"?autoplay=1&mute=1&loop=1&playlist="+y[1]+"&playsinline=1" : "https://player.vimeo.com/video/"+v[1]+"?autoplay=1&muted=1&loop=1"; e.allow = "autoplay; fullscreen"; e.allowFullscreen = true; e.title = "Preview "+n; e.loading = "lazy"; }
+  else { e = document.createElement("video"); e.onerror = empty; e.src = u; vidSetup(e); }
+  w.append(e); return w;
+}
+let fotoTimer = null;
+function renderFoto(list){
+  clearInterval(fotoTimer);
+  const w = $("foto"); let fotos = [].concat(list||[]).filter(Boolean), i = 0, pause = false;
+  const go = d=>{ i = (i + d + fotos.length) % fotos.length; draw(); };
+  function draw(){
+    clearInterval(fotoTimer); w.replaceChildren();
+    if(!fotos.length){ const d = document.createElement("div"); d.className = "ph"; d.innerHTML = "<span>🖼</span><p>Pack photos</p>"; w.append(d); return; }
+    const img = new Image(); img.src = fotos[i]; img.alt = "Photo " + (i+1) + " of " + fotos.length;
+    img.onerror = ()=>{ fotos.splice(i,1); i = 0; draw(); };
+    w.append(img);
+    if(fotos.length > 1){
+      const mk = (c,t,l,d)=>{ const b = document.createElement("button"); b.type = "button"; b.className = "arr " + c; b.textContent = t; b.setAttribute("aria-label", l); b.onclick = ()=>go(d); return b; };
+      const dots = document.createElement("div"); dots.className = "dots";
+      fotos.forEach((_,k)=>{ const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label","Photo "+(k+1)); if(k===i) b.setAttribute("aria-current","true"); b.onclick = ()=>{ i = k; draw(); }; dots.appendChild(b); });
+      w.append(mk("l","‹","Previous photo",-1), mk("r","›","Next photo",1), dots);
+      fotoTimer = setInterval(()=>{ if(!pause) go(1); }, 4500);
+    }
+  }
+  w.onmouseenter = ()=>{ pause = true; }; w.onmouseleave = ()=>{ pause = false; };
+  let x0 = null; w.ontouchstart = e=>{ x0 = e.touches[0].clientX; };
+  w.ontouchend = e=>{ if(x0===null||fotos.length<2) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if(Math.abs(dx) > 40) go(dx<0 ? 1 : -1); };
+  draw();
+}
+function route(){
+  const p = location.hash.slice(1).split("/"), k = p[0], a = p[1];
+  clearInterval(fotoTimer);
+  const cat = CATS.find(x=>x.id===CATEGORIA), c = byId(a);
+  const view = k==="curso"&&c&&!c.pacote ? "course" : k==="pagar"&&c ? "checkout" : "catpage";
+  ["catalog","catpage","course","checkout"].forEach(i=>$(i).hidden = i!==view);
+  if(view==="catpage"){
+    $("cth").textContent = cat.nome; $("ctp").textContent = cat.c.length + " packs in this category";
+    const box = $("cards"); box.innerHTML = "";
+    const pk = PACOTES.find(x=>x.cat===cat.id), pd = document.createElement("article"); pd.className = "card course promo";
+    pd.style.gridColumn = "1 / -1";
+    const sum = pk.n * PRECO_CURSO, poup = sum - pk.preco;
+    pd.innerHTML = '<span class="pin" aria-hidden="true">📌</span><small>Best offer</small><h3></h3><p></p><span class="meta"></span><div class="buy"><div><s class="old"></s><b></b><span class="save"></span></div><button type="button" class="btn">Buy bundle</button></div>';
+    pd.querySelector(".old").textContent = money(sum);
+    pd.querySelector(".save").textContent = Math.round(DESCONTO_PACOTE*100) + "% off · You save " + money(poup);
+    pd.querySelector("h3").textContent = pk.nome;
+    pd.querySelector("p").textContent = "All " + pk.n + " packs in " + cat.nome + ", with all content included, for one price.";
+    pd.querySelector(".meta").textContent = pk.n + " packs · " + pk.tam + " GB of videos · lifetime access";
+    pd.querySelector("b").textContent = money(pk.preco);
+    pd.querySelector("button").onclick = ()=>{ location.hash = "pagar/" + pk.id; };
+    box.appendChild(pd);
+    CURSOS.filter(x=>x.cat===cat.id).forEach(x=>{
+      const d = document.createElement("article"); d.className = "card course";
+      d.innerHTML = '<h3></h3><p></p><span class="meta"></span><div class="buy"><b></b><button type="button" class="btn">View content</button></div>';
+      d.querySelector("h3").textContent = x.nome; d.querySelector("p").textContent = x.desc;
+      d.querySelector(".meta").textContent = x.tam + " GB of videos · lifetime access";
+      d.querySelector("b").textContent = money(x.preco);
+      d.querySelector("button").onclick = ()=>{ location.hash = "curso/" + x.id; };
+      box.appendChild(d);
+    });
+  }
+  if(view==="course"){
+    $("b2").textContent = "Back to " + c.catNome; $("b2").onclick = ()=>{ location.hash = "cat/" + c.cat; };
+    $("ck").textContent = c.catNome; $("cn").textContent = c.nome; $("cd").textContent = c.desc;
+    const v = VIDEOS[c.id] || [];
+    $("vids").replaceChildren(vidEl(v[0],1), vidEl(v[1],2)); renderFoto(FOTOS[c.id]);
+    $("cp").textContent = money(c.preco); $("cm").textContent = c.tam + " GB of videos · lifetime access";
+    $("cb").onclick = ()=>{ location.hash = "pagar/" + c.id; };
+  }
+  if(view==="checkout"){
+    C = c; current = "paypal";
+    $("back").onclick = ()=>{ location.hash = c.pacote ? "cat/" + c.cat : "curso/" + c.id; };
+    $("pname").textContent = c.nome; $("pdesc").textContent = c.desc;
+    $("pprice").textContent = $("ptotal").textContent = money(c.preco);
+    renderTabs(); renderPanel();
+  }
+  window.scrollTo(0,0);
+}
+$("b1").onclick = ()=>{ location.href = LINK_VOLTAR; };
+window.addEventListener("hashchange", route);
+$("logo").onclick = e=>{ e.preventDefault(); location.hash = ""; };
+
+/* Checkout */
+const tg = t => "https://t.me/" + encodeURIComponent(CONFIG.telegram) + "?text=" + encodeURIComponent(t);
+const msg = (metodo, extra) => "Hello! I want to buy this pack:\n\n📚 Pack: " + C.nome + (C.pacote ? "" : " – " + C.catNome) + "\n💰 Price: " + money(C.preco) + "\n💳 Payment method: " + metodo + (extra ? "\n" + extra : "") + "\n\nCan you send me the steps to complete the payment?";
+const warnPh = (v,w) => isPh(v) ? '<div class="warn">Set '+w+' at the top of the file (CONFIG).</div>' : "";
+const open = u => window.open(u,"_blank","noopener");
+const tgBtn = () => '<button type="button" class="btn full" id="tg">Buy</button>';
+const bindTg = fn => { $("tg").onclick = ()=>{ if(isPh(CONFIG.telegram)){ alert("Set the Telegram username in CONFIG."); return; } open(tg(fn())); }; };
+
+function renderTabs(){
+  const box = $("tabs"); box.innerHTML = "";
+  METHODS.forEach(([id,label])=>{
+    const b = document.createElement("button"); b.type="button"; b.className="tab"; b.textContent=label;
+    b.setAttribute("role","radio"); b.setAttribute("aria-checked", String(id===current));
+    b.onclick = ()=>{ current=id; renderTabs(); renderPanel(); }; box.appendChild(b);
+  });
+}
+
+function renderPanel(){
+  const el = $("panel"), P = money(C.preco);
+  if(current==="paypal"){
+    el.innerHTML = warnPh(CONFIG.telegram,"the Telegram username") +
+      '<p>Pay <strong>'+P+'</strong> with your PayPal account or with a card through PayPal.</p>' + tgBtn();
+    bindTg(()=>msg("PayPal"));
+  } else if(current==="cartao"){
+    el.innerHTML = warnPh(CONFIG.telegram,"the Telegram username") +
+      '<p>Card payment of <strong>'+P+'</strong> through a secure payment-processor page.</p>' + tgBtn() +
+      '<p class="note">Your card details never pass through this page.</p>';
+    bindTg(()=>msg("Card"));
+  } else if(current==="cripto"){
+    el.innerHTML = warnPh(CONFIG.telegram,"the Telegram username") +
+      '<div class="field"><label for="coin">Coin</label><select id="coin"></select></div><div id="coininfo"></div>' + tgBtn();
+    const sel = $("coin");
+    CONFIG.cripto.forEach((c,i)=>{ const o = document.createElement("option"); o.value=i; o.textContent=c.moeda+" – "+c.rede; sel.appendChild(o); });
+    const show = ()=>{ const c = CONFIG.cripto[sel.value];
+      $("coininfo").innerHTML = '<p>Equivalent to <strong>'+P+'</strong> in '+c.moeda+' on the <strong>'+c.rede+'</strong> network. Support confirms the address in the chat.</p><p class="note" style="margin:-4px 0 14px">Sending on the wrong network means losing the funds. Confirm the network before paying.</p>'; };
+    sel.onchange = show; show();
+    bindTg(()=>{ const c = CONFIG.cripto[sel.value]; return msg(c.moeda+" ("+c.rede+")"); });
+  } else {
+    el.innerHTML = warnPh(CONFIG.telegram,"the Telegram username") +
+      '<p>The gift card value must cover the total of <strong>'+P+'</strong>. The code is sent only in the private chat with support.</p>' + tgBtn();
+    bindTg(()=>msg("Binance Gift Card"));
+  }
+}
+
+route();
+</script>
+</body>
+</html>
